@@ -116,7 +116,7 @@ const ownedIds = () => new Set(allMons().map(m => S.dex && E.matchDex(S.dex, m))
 function bossAdvice(name, canBeShiny, shadowHint, tierText) {
   const b = bossEntry(name, shadowHint); const out = { score: 0, tips: [], b, verdict: 'Calculando prioridad…' };
   const five = /5|mega|shadow|legend/i.test(tierText || '') || b?.p.legendary;
-  if (!b) { out.tips.push('Jefe sin datos de estadísticas todavía.'); return out; }
+  if (!b) { out.tips.push(S.dex ? 'Jefe sin datos de estadísticas todavía.' : 'Cargando estadísticas del juego…'); return out; }
   if (b.mega) { out.score += 1; out.tips.push('Da Energía Mega: útil si quieres usar esta Mega en incursiones.'); }
   else {
     const r = attackerRank(b.p, b.shadow);
@@ -187,7 +187,7 @@ function eventCard(ev, info) {
 function renderHoy() {
   const now = new Date();
   const live = S.events.filter(e => e.s && e.s <= now && (!e.e || e.e > now)).map(e => [e, eventInfo(e)]).sort((a, b) => b[1].score - a[1].score);
-  const soon = S.events.filter(e => e.s && e.s > now && e.s - now < 72 * 3600000).map(e => [e, eventInfo(e)]);
+  const soon = S.events.filter(e => e.s && e.s > now && e.s - now < 72 * 3600000 && e.eventType !== 'go-battle-league').map(e => [e, eventInfo(e)]);
   const nowList = live.filter(([e, i]) => i.score >= 2 || ['raid-battles', 'community-day', 'pokemon-spotlight-hour', 'raid-hour'].includes(e.eventType)).slice(0, 4);
   $('#now').innerHTML = nowList.length ? nowList.map(([e, i]) => eventCard(e, i)).join('') + (soon.length ? `<div class="card"><h3>Próximas 72 horas</h3>${soon.map(([e]) => `<div class="meta"><b style="color:var(--ink)">${esc(e.name)}</b> · ${esc(when(e))}</div>`).join('')}</div>` : '') : '<div class="empty">No hay nada destacado en curso.</div>';
   const must = S.events.filter(e => e.s && e.s > now && e.s - now < 14 * 86400000).map(e => [e, eventInfo(e)]).filter(([, i]) => i.score >= 3).sort((a, b) => a[0].s - b[0].s);
@@ -446,7 +446,7 @@ function renderLevel() {
   const goals = [50, 60, 70, 80].filter(g => g > lv.level);
   const next = Math.min(80, lv.level + 1);
   const toNext = E.XP_TOTAL[next] - xp;
-  const fmt = n => Math.round(n).toLocaleString('es-ES');
+  const fmt = n => n >= 1e6 ? (n / 1e6).toLocaleString('es-ES', { maximumFractionDigits: 1 }) + ' M' : Math.round(n).toLocaleString('es-ES');
   $('#level').innerHTML = `<div class="card">
     <div class="form"><label class="f">Nivel actual<input id="lvl" type="number" inputmode="numeric" min="41" max="80" value="${lv.level}"></label>
     <label class="f">XP dentro del nivel (la cifra de la izquierda en tu perfil)<input id="lvxp" type="number" inputmode="numeric" min="0" value="${lv.into}"></label>
