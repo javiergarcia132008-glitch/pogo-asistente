@@ -8,11 +8,11 @@
   "workers_dev": true,
   "preview_urls": false,
   "triggers": { "crons": ["*/15 * * * *"] },
-  "kv_namespaces": [{ "binding": "KV", "id": "PENDIENTE" }],
+  "kv_namespaces": [{ "binding": "KV", "id": "485961d1bcc643a4814411bc796b948d" }],
   "vars": {
     "APP_ORIGIN": "https://javiergarcia132008-glitch.github.io",
     "APP_URL": "https://javiergarcia132008-glitch.github.io/pogo-asistente/",
-    "VAPID_PUBLIC": "PENDIENTE",
+    "VAPID_PUBLIC": "BJ9Ygw-eS87dRA-MYq1innZwvLX9I6SMouStBDPZGDKio-6kXPPL-U-zA44WlQmEgVRuDnFbi8FAYsbobk9pJTM",
     "MAX_SUBS": "10"
   },
   "observability": { "enabled": false }

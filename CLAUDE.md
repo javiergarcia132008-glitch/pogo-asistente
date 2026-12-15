@@ -34,7 +34,7 @@ src/ui/       componentes del sistema de diseño
 src/views/    Hoy · Eventos · Incursiones · Mi cuenta · Gasto · Ajustes
 public/       manifest, iconos, sw.js
 promos.json   en la raíz: lo actualiza la tarea programada; un plugin de vite.config.ts lo sirve y lo copia al build
-worker/       Cloudflare Worker de notificaciones (pendiente)
+worker/       Cloudflare Worker de avisos push (pogo-avisos)
 design-system/ salida de ui-ux-pro-max (MASTER.md)
 ```
 
@@ -52,6 +52,13 @@ design-system/ salida de ui-ux-pro-max (MASTER.md)
 - Ranking: modelo DPS/TDO de GamePress/DialgaDex, `ER = (DPS³·TDO)^¼`, nivel 40, IV 15/15/15, jefe genérico Def 180, daño recibido ≈ 900/Def. Megas y Primigenios en lista aparte (uno por equipo).
 - Prioridad de jefes: top atacante (+2/+3), shiny en 5★ (+2), falta en la Pokédex (+2), Mega (+1).
 - Plan de pases: reparte pases (gratis diario, premium para hacer de anfitrión, remotos) entre los próximos jefes según prioridad y límite diario.
+
+## Avisos push (worker/)
+- Worker `pogo-avisos` en https://pogo-avisos.pogo-avisos.workers.dev, KV `485961d1bcc643a4814411bc796b948d`, cron cada 15 min.
+- Web Push propio sin dependencias (`worker/src/webpush.ts`), verificado en pruebas con `http_ece`. La clave privada VAPID solo existe como secreto `VAPID_PRIVATE_JWK` en Cloudflare; si se pierde, generar un par nuevo, cambiar `VAPID_PUBLIC` (wrangler.jsonc y `src/config.ts`) y volver a activar los avisos en el iPhone.
+- La app sube la prioridad de cada evento (`pushPrio`); el worker usa `fallbackScore` si no la tiene. ScrapedDuck desde el worker: como mucho cada 3 h (caché en KV).
+- Seguridad: CORS solo para el origen de la app, máx. 10 suscripciones, solo endpoints de servicios push reales, token por suscripción (se guarda su hash).
+- Desplegar: `cd worker && WRANGLER_SEND_METRICS=false npx wrangler deploy` (requiere `wrangler login` del usuario). No instalar `cf`.
 
 ## Sistema de diseño
 Generado con ui-ux-pro-max (`design-system/`). Tokens en `src/ui/tokens.css`. Nunca colores sueltos en los componentes. Modo oscuro con `light-dark()`. Objetivos táctiles de 44 px, texto mínimo de 13 px, `prefers-reduced-motion`. Cada vista tiene estados de carga (esqueleto), vacío (con acción) y error (reintentar + datos guardados).
