@@ -36,6 +36,7 @@ async function load(force) {
     console.error(e);
     $('#status').textContent = cached ? 'Sin conexión: muestro los últimos datos guardados.' : 'No he podido descargar los eventos. Revisa la conexión y pulsa Actualizar.';
   }
+  try { const r = await fetch('promos.json', { cache: 'no-cache' }); if (r.ok) { S.promos = await r.json(); renderPromos(); } } catch {}
   if (!S.dex) {
     try {
       const [pkm, fm, cm] = await Promise.all([getJSON(GM + 'pogo_pkm.min.json'), getJSON(GM + 'pogo_fm.json'), getJSON(GM + 'pogo_cm.json')]);
@@ -214,15 +215,19 @@ function renderPromos() {
   const now = new Date();
   const live = S.events.filter(e => !e.e || e.e > now);
   const liveCodes = live.flatMap(e => (e.extraData?.promocodes || []).map(c => [c, e.name]));
-  const codes = liveCodes.concat(CODES.filter(([c]) => !liveCodes.some(([l]) => l === c)));
+  const today = todayKey().split('-').map(Number); const todayISO = `${today[0]}-${String(today[1]).padStart(2, '0')}-${String(today[2]).padStart(2, '0')}`;
+  const base = S.promos?.codes ? S.promos.codes.filter(c => !c.expires || c.expires >= todayISO).map(c => [c.code, c.reward]) : CODES;
+  const codes = liveCodes.concat(base.filter(([c]) => !liveCodes.some(([l]) => l === c)));
+  const offers = (S.promos?.offers || []).filter(o => !o.until || o.until >= todayISO);
   const partner = live.filter(e => ['research', 'timed-research'].includes(e.eventType) && (!e.s || e.s <= now));
   const ending = live.filter(e => e.s && e.s <= now && e.e && e.e - now < 72 * 3600000 && eventInfo(e).score >= 1);
   const soonFree = live.filter(e => /hatch day|unlimited|free|gratis|bonus|showcase|research day/i.test(e.name) && e.s && e.s > now && e.s - now < 14 * 86400000);
   $('#promos').innerHTML = `
-    <div class="card"><h3>Códigos de regalo</h3><p class="note" style="margin:0">Cópialo y canjéalo en la web oficial (en iPhone no se puede dentro del juego). Comprobado el 15 dic 2026; alguno puede haber caducado.</p>
+    <div class="card"><h3>Códigos de regalo</h3><p class="note" style="margin:0">Cópialo y canjéalo en la web oficial (en iPhone no se puede dentro del juego). Lista revisada automáticamente cada 3 días${S.promos?.updated ? ' (última: ' + esc(S.promos.updated) + ')' : ''}; alguno puede haber caducado.</p>
       ${codes.map(([c, w]) => `<div class="check" style="justify-content:space-between;flex-wrap:wrap"><span><code>${esc(c)}</code><br><span class="meta">${esc(w)}</span></span><button class="btn soft" type="button" data-copy="${esc(c)}">Copiar</button></div>`).join('')}
       <div class="btns"><a class="btn red" href="https://store.pokemongo.com/offer-redemption" target="_blank" rel="noopener">Canjear códigos</a><a class="btn soft" href="https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/" target="_blank" rel="noopener">Lista de códigos actualizada</a></div></div>
     <div class="card"><h3>Gratis y por tiempo limitado</h3><ul class="tips">
+      ${offers.map(o => `<li><b>${esc(o.title)}</b>: ${esc(o.detail)}${o.until ? ` Hasta el ${esc(o.until.split('-').reverse().join('/'))}.` : ''}${o.link ? ` <a href="${esc(o.link)}" target="_blank" rel="noopener">Ver</a>` : ''}</li>`).join('')}
       ${partner.map(e => `<li><b>${esc(e.name)}</b>: investigación de colaboración (mira en Detalles cómo conseguirla), hasta ${esc(e.e ? fmtDay.format(e.e) : '?')}.</li>`).join('')}
       ${ending.map(e => `<li><b>Se acaba pronto:</b> ${esc(e.name)} (${esc(rel(e))}).</li>`).join('')}
       ${soonFree.map(e => `<li><b>Próximamente:</b> ${esc(e.name)}, ${esc(when(e))}.</li>`).join('')}
