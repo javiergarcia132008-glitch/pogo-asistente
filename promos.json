@@ -1,16 +1,71 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "codes": [
-    {"code": "ADIDASxPOKEMON", "reward": "Investigación temporal adidas × Pokémon", "expires": "2027-01-15", "source": "https://leekduck.com/events/"},
-    {"code": "POKEMONGOxCROCSxELECTRIFYING", "reward": "Objeto de avatar (Crocs)", "expires": "", "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"},
-    {"code": "POKEMONGOxCROCSxENCHANTING", "reward": "Objeto de avatar (Crocs)", "expires": "", "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"},
-    {"code": "POKEMONGOxCROCSxMELODY", "reward": "Objeto de avatar (Crocs)", "expires": "", "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"},
-    {"code": "LEGOxPOKEMONGOxBERRIES", "reward": "Objetos (LEGO, no confirmado en todas las listas)", "expires": "", "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"},
-    {"code": "LEGOxPOKEMONGOxCAP", "reward": "Objeto de avatar (LEGO, no confirmado en todas las listas)", "expires": "", "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"}
+    {
+      "code": "ADIDASxPOKEMON",
+      "reward": "Investigación temporal adidas × Pokémon",
+      "expires": "2027-01-15",
+      "source": "https://leekduck.com/events/"
+    },
+    {
+      "code": "POKEMONGOxCROCSxELECTRIFYING",
+      "reward": "Objeto de avatar (Crocs)",
+      "expires": "",
+      "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"
+    },
+    {
+      "code": "POKEMONGOxCROCSxENCHANTING",
+      "reward": "Objeto de avatar (Crocs)",
+      "expires": "",
+      "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"
+    },
+    {
+      "code": "POKEMONGOxCROCSxMELODY",
+      "reward": "Objeto de avatar (Crocs)",
+      "expires": "",
+      "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"
+    },
+    {
+      "code": "LEGOxPOKEMONGOxBERRIES",
+      "reward": "Objetos (LEGO, no confirmado en todas las listas)",
+      "expires": "",
+      "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"
+    },
+    {
+      "code": "LEGOxPOKEMONGOxCAP",
+      "reward": "Objeto de avatar (LEGO, no confirmado en todas las listas)",
+      "expires": "",
+      "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"
+    }
   ],
   "offers": [
-    {"title": "GO Pass: December", "detail": "Pase gratuito con Kyurem y Caramelo Raro XL; Deluxe unos 8 US$ con incubadoras y más regalos al día.", "until": "2027-01-05", "link": "https://pokemongo.com/news/go-pass-december-2026", "kind": "pase"},
-    {"title": "Límite de intercambios con suerte de 45 a 55", "detail": "Durante el evento de Año Nuevo, desde el 29 dic a las 19:00.", "until": "2027-01-04", "link": "https://leekduck.com/events/", "kind": "evento"},
-    {"title": "Puntos de GO Pass ilimitados", "detail": "2 y 3 de enero: aprovecha para subir muchos rangos del GO Pass.", "until": "2027-01-03", "link": "https://leekduck.com/events/", "kind": "evento"}
+    {
+      "title": "Límite de incursiones remotas: 20 al día",
+      "detail": "Del vie 18 dic 11:00 al dom 20 dic 10:59 por el Día de incursiones de Mewtwo Acorazado. Buen momento para gastar pases remotos acumulados.",
+      "until": "2026-12-20",
+      "link": "https://pokemongo.com/news/clone-special-raid-day-2026",
+      "kind": "evento"
+    },
+    {
+      "title": "GO Pass: December",
+      "detail": "Pase gratuito con Kyurem y Caramelo Raro XL; Deluxe unos 8 US$ con incubadoras y más regalos al día.",
+      "until": "2027-01-05",
+      "link": "https://pokemongo.com/news/go-pass-december-2026",
+      "kind": "pase"
+    },
+    {
+      "title": "Límite de intercambios con suerte de 45 a 55",
+      "detail": "Durante el evento de Año Nuevo, desde el 29 dic a las 19:00.",
+      "until": "2027-01-04",
+      "link": "https://leekduck.com/events/",
+      "kind": "evento"
+    },
+    {
+      "title": "Puntos de GO Pass ilimitados",
+      "detail": "2 y 3 de enero: aprovecha para subir muchos rangos del GO Pass.",
+      "until": "2027-01-03",
+      "link": "https://leekduck.com/events/",
+      "kind": "evento"
+    }
   ]
 }
