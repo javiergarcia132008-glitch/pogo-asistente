@@ -1,171 +1,23 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<meta charset="utf-8">
-<title>Asistente PoGo</title>
-<meta name="claude:search" content="Asistente personal de Pokémon GO para el móvil: eventos en curso y próximos con consejos, jefes de incursión con sus mejores counters, ranking de atacantes por tipo calculado con datos del juego, lista rápida de atacantes, textos para el buscador del juego, códigos de regalo, análisis opcional de la colección de Poke Genie, progreso de nivel hasta 80 y control de gasto mensual. App de calendario y estrategia con barra de pestañas inferior, al estilo de una app nativa.">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#e3350d">
-<meta name="apple-mobile-web-app-capable" content="yes">
-<meta name="mobile-web-app-capable" content="yes">
-<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-<meta name="apple-mobile-web-app-title" content="PoGo">
-<link rel="manifest" href="manifest.webmanifest">
-<link rel="apple-touch-icon" href="icon-180.png">
-<link rel="icon" href="icon-192.png">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Rubik:wght@500;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-:root{color-scheme:light dark;
---bg:light-dark(#ffffff,#121417);--ink:light-dark(#121417,#f3f4f5);--mute:light-dark(#5c636b,#a3aab2);
---card:light-dark(#f2f4f5,#1d2126);--line:light-dark(#e1e5e8,#2b3037);
---red:#e3350d;--redsoft:light-dark(#fde7e1,#3a1c15);--sky:light-dark(#0b7fa8,#5cc8ef);--skysoft:light-dark(#e2f3fa,#14303c);
---gold:light-dark(#9a6a00,#ffcf4a);--goldsoft:light-dark(#fff3d1,#3a3015)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0}
-html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font:16px/1.5 Inter,system-ui,-apple-system,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
-h1,h2,h3{font-family:Rubik,Inter,system-ui,sans-serif;line-height:1.1;margin:0}
-h1{font-size:clamp(30px,7vw,44px);font-weight:800}
-h2{font-size:22px;font-weight:700;margin:28px 0 12px}
-h3{font-size:17px;font-weight:700}
-a{color:var(--sky)}
-button,select,input{font:inherit;font-size:16px;color:inherit}
-button{cursor:pointer}
-:focus-visible{outline:3px solid var(--sky);outline-offset:2px}
-header.top{background:var(--red);color:#fff;padding:calc(env(safe-area-inset-top,0px) + 18px) max(16px,env(safe-area-inset-right,0px)) 22px max(16px,env(safe-area-inset-left,0px))}
-header.top .row{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;max-width:1100px;margin:auto}
-header.top p{margin:6px 0 0;opacity:.92;font-size:15px}
-header.top .row>div{flex:1}#sync{flex:none;background:rgba(255,255,255,.18);border:0;color:#fff;border-radius:999px;padding:0 14px;min-height:44px;white-space:nowrap}
-main{max-width:1100px;margin:auto;padding:4px max(16px,env(safe-area-inset-right,0px)) calc(96px + env(safe-area-inset-bottom,0px)) max(16px,env(safe-area-inset-left,0px))}
-section[data-view]{display:none}section[data-view].on{display:block}
-nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:5;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));background:var(--bg);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
-nav.tabs a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 0 6px;min-height:56px;text-decoration:none;color:var(--mute);font-size:12px;font-weight:600}
-nav.tabs a.on{color:var(--red)}
-nav.tabs svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
-.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px}
-.card{background:var(--card);border-radius:18px;padding:14px;display:flex;flex-direction:column;gap:8px}
-.card.hot{background:var(--redsoft)}
-.ev{display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;align-items:start}
-.ev img.thumb{width:64px;height:64px;border-radius:14px;object-fit:cover;background:var(--line)}
-.meta{color:var(--mute);font-size:14px}
-.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:999px;padding:2px 10px;background:var(--skysoft);color:var(--sky)}
-.tag.red{background:var(--red);color:#fff}.tag.gold{background:var(--goldsoft);color:var(--gold)}
-.tags{display:flex;flex-wrap:wrap;gap:6px}
-ul.tips{margin:0;padding-left:20px}ul.tips li{margin:2px 0}
-.mons{display:flex;flex-wrap:wrap;gap:8px}
-.mon{display:flex;align-items:center;gap:6px;background:var(--bg);border-radius:12px;padding:4px 10px 4px 4px;font-size:14px}
-.mon img{width:36px;height:36px}
-.btns{display:flex;flex-wrap:wrap;gap:8px}
-.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 16px;border-radius:12px;border:0;background:var(--ink);color:var(--bg);font-weight:600;text-decoration:none}
-.btn.soft{background:var(--bg);color:var(--ink);border:1px solid var(--line)}
-.btn.red{background:var(--red);color:#fff}
-.seg{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}
-.seg button{min-height:40px;border-radius:999px;border:1px solid var(--line);background:var(--bg);padding:0 14px}
-.seg button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}
-.rank{display:grid;grid-template-columns:28px 40px minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-bottom:1px solid var(--line)}
-.rank:last-child{border-bottom:0}
-.rank .n{font-family:Rubik;font-weight:800;color:var(--mute);text-align:center}
-.rank img{width:40px;height:40px}
-.bar{height:8px;background:var(--line);border-radius:99px;overflow:hidden}.bar i{display:block;height:100%;background:var(--red);border-radius:99px}
-.big{font-family:Rubik;font-weight:800;font-size:clamp(26px,7vw,44px);line-height:1;overflow-wrap:anywhere}
-.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:12px}
-label.f{display:flex;flex-direction:column;gap:4px;font-size:14px;color:var(--mute)}
-label.f input,label.f select,select.in{min-height:44px;border-radius:12px;border:1px solid var(--line);background:var(--bg);padding:0 12px;color:var(--ink)}
-.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,160px),1fr));gap:10px;align-items:end}
-.check{display:flex;gap:12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line);min-height:44px}
-.check input{width:24px;height:24px;accent-color:var(--red);flex:none}
-.check.done span{text-decoration:line-through;color:var(--mute)}
-details{background:var(--card);border-radius:16px;padding:12px 14px;margin:8px 0}
-summary{font-weight:600;cursor:pointer;min-height:28px}
-.note{font-size:13px;color:var(--mute)}
-.empty{border:2px dashed var(--line);border-radius:18px;padding:22px;text-align:center;color:var(--mute)}
-.hero{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:12px;margin-top:16px}
-@media(max-width:720px){.hero{grid-template-columns:minmax(0,1fr)}}
-.scroll{overflow-x:auto}
-table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)}
-#toast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;display:none;z-index:9;max-width:90vw}
-@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#c42b0a">
+  <meta name="color-scheme" content="light dark">
+  <meta name="description" content="Eventos, incursiones, mejores atacantes y estrategia de Pokémon GO">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="PoGo">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="apple-touch-icon" href="./icon-180.png">
+  <link rel="icon" href="./icon-192.png">
+  <title>Asistente PoGo</title>
 </head>
 <body>
-<header class="top">
-  <div class="row">
-    <div><h1>Asistente PoGo</h1><p id="status">Cargando datos en directo…</p></div>
-    <button id="sync" type="button">Actualizar</button>
-  </div>
-</header>
-
-<main>
-<section data-view="hoy">
-  <div class="hero">
-    <div><h2>Ahora mismo</h2><div id="now" class="grid" style="grid-template-columns:minmax(0,1fr)"></div></div>
-    <div><h2>Tu rutina de hoy</h2><div class="card" id="routine"></div></div>
-  </div>
-  <h2>Lo que no te puedes perder (14 días)</h2>
-  <div id="must" class="grid"></div>
-  <h2>Regalos, códigos y ofertas</h2>
-  <div id="promos" class="grid"></div>
-  <h2>Avisos en tu calendario</h2>
-  <div class="card">
-    <p style="margin:0">Suscríbete una vez y los eventos aparecen solos en tu calendario, actualizados cada día desde Leek Duck. En Google Calendar, activa luego las notificaciones de ese calendario (Ajustes → el calendario → Notificaciones), porque Google no copia las alarmas de los calendarios suscritos.</p>
-    <div id="calfeeds"></div>
-    <p class="note">Tu calendario personal: descarga solo los eventos importantes para ti, con aviso el día antes y 30 minutos antes.</p>
-    <div class="btns"><button class="btn red" id="myics" type="button">Descargar mis avisos (.ics)</button></div>
-  </div>
-  <h2>Guía rápida</h2>
-  <div id="guide"></div>
-</section>
-
-<section data-view="eventos">
-  <h2>Calendario de eventos</h2>
-  <div class="seg" id="evfilter"></div>
-  <div id="evlist"></div>
-</section>
-
-<section data-view="raids">
-  <h2>Jefes de incursión activos</h2>
-  <div class="seg" id="tierfilter"></div>
-  <div id="bosses" class="grid"></div>
-  <h2>Próximas incursiones</h2>
-  <div id="nextraids" class="grid"></div>
-  <h2>Mejores atacantes por tipo</h2>
-  <p class="note">Calculado en tu móvil con las estadísticas y movimientos actuales del juego (modelo DPS³·TDO, como DialgaDex/GamePress), a nivel 40 con IV perfectos. Los Mega y Primigenios van aparte porque solo puedes llevar uno por equipo.</p>
-  <div class="seg" id="typesel"></div>
-  <div class="grid" id="typerank"></div>
-</section>
-
-<section data-view="cuenta">
-  <h2>Lista rápida de atacantes</h2>
-  <div class="card" id="quick"></div>
-  <h2>Búsquedas para el juego</h2>
-  <div class="card" id="search"></div>
-  <div id="colout"></div>
-  <h2>Importar desde Poke Genie</h2>
-  <div class="card" id="colbox"></div>
-  <h2>Nivel 41 → 80</h2>
-  <div id="level"></div>
-  <h2>Shinies</h2>
-  <div id="shinies"></div>
-</section>
-
-<section data-view="gasto">
-  <h2>Gasto del mes</h2>
-  <div id="budget"></div>
-</section>
-</main>
-
-<nav class="tabs" aria-label="Secciones">
-  <a href="#hoy" data-tab="hoy"><svg viewBox="0 0 24 24"><path d="M3 11l9-7 9 7v9a1 1 0 0 1-1 1h-5v-6H9v6H4a1 1 0 0 1-1-1z"/></svg>Hoy</a>
-  <a href="#eventos" data-tab="eventos"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>Eventos</a>
-  <a href="#raids" data-tab="raids"><svg viewBox="0 0 24 24"><path d="M12 2l3 6 6 1-4.5 4.5L18 20l-6-3-6 3 1.5-6.5L3 9l6-1z"/></svg>Incursiones</a>
-  <a href="#cuenta" data-tab="cuenta"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M3 12h6m6 0h6"/><circle cx="12" cy="12" r="3"/></svg>Mi cuenta</a>
-  <a href="#gasto" data-tab="gasto"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M15 9.5a3 3 0 1 0 0 5M8 11h5M8 13.5h5"/></svg>Gasto</a>
-</nav>
-<div id="toast" role="status"></div>
-
-<script src="engine.js"></script>
-<script src="app.js"></script>
+  <div id="app"></div>
+  <noscript>Esta app necesita JavaScript.</noscript>
+  <script type="module" src="/src/main.tsx"></script>
 </body>
 </html>

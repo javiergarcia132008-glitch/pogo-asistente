@@ -1,0 +1,67 @@
+/* Sistema de diseño de Asistente PoGo.
+   Base: ui-ux-pro-max (estilo plano, Fredoka + Nunito, superficies oscuras de su catálogo, checklist de accesibilidad)
+   con colores propios del tema. Todos los pares texto/fondo cumplen WCAG AA (≥ 4,5:1) en claro y oscuro.
+   Nunca uses colores sueltos en componentes: solo estas variables. */
+:root {
+  color-scheme: light dark;
+
+  /* Superficies */
+  --bg: light-dark(#ffffff, #0f172a);
+  --surface: light-dark(#f1f4f8, #172033);
+  --surface-2: light-dark(#ffffff, #1e293b);
+  --border: light-dark(#e2e8f0, #2b3a55);
+
+  /* Texto */
+  --text: light-dark(#0f172a, #f8fafc);
+  --text-muted: light-dark(#475569, #cbd5e1);
+
+  /* Marca: rojo Poké Ball */
+  --primary: light-dark(#c42b0a, #ff6a47);
+  --on-primary: light-dark(#ffffff, #0f172a);
+  --primary-soft: light-dark(#fde8e3, #3b1a14);
+  --on-primary-soft: light-dark(#a32308, #ff8a6b);
+  --header: #c42b0a;            /* banda superior: igual en ambos modos */
+  --on-header: #ffffff;
+
+  /* Semánticos */
+  --shiny: light-dark(#8a5a00, #ffd25a);
+  --shiny-soft: light-dark(#fff3d1, #3a2f10);
+  --info: light-dark(#075985, #7dd3fc);
+  --info-soft: light-dark(#e0f2fe, #0c2a3d);
+  --success: light-dark(#15803d, #4ade80);
+  --success-soft: light-dark(#dcfce7, #0f2e1c);
+  --warning: light-dark(#b45309, #fbbf24);
+  --warning-soft: light-dark(#fef3c7, #3a2a0c);
+  --danger: light-dark(#dc2626, #f87171);
+  --ring: light-dark(#2563eb, #60a5fa);
+
+  /* Tipografía */
+  --font-display: 'Fredoka Variable', 'Fredoka', 'Nunito Variable', system-ui, -apple-system, sans-serif;
+  --font-body: 'Nunito Variable', 'Nunito', system-ui, -apple-system, sans-serif;
+  --fs-xs: 13px;   /* mínimo absoluto */
+  --fs-sm: 15px;
+  --fs-md: 17px;   /* cuerpo */
+  --fs-lg: 20px;
+  --fs-xl: 24px;
+  --fs-2xl: 32px;
+  --fs-3xl: 40px;
+  --lh-body: 1.5;
+  --lh-tight: 1.1;
+
+  /* Espaciado (escala de 4 px) */
+  --s1: 4px; --s2: 8px; --s3: 12px; --s4: 16px; --s5: 20px; --s6: 24px; --s8: 32px; --s10: 40px; --s12: 48px;
+
+  /* Formas */
+  --r-sm: 8px; --r-md: 12px; --r-lg: 16px; --r-xl: 24px; --r-pill: 999px;
+  --tap: 44px;     /* objetivo táctil mínimo */
+
+  /* Movimiento */
+  --ease: cubic-bezier(.2, .8, .2, 1);
+  --t-fast: 150ms;
+  --t-base: 200ms;
+}
+:root[data-theme='light'] { color-scheme: light; }
+:root[data-theme='dark'] { color-scheme: dark; }
+@media (prefers-reduced-motion: reduce) {
+  :root { --t-fast: 0ms; --t-base: 0ms; }
+}
