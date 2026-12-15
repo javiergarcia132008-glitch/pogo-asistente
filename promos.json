@@ -1,11 +1,17 @@
 {
-  "updated": "2026-12-14",
+  "updated": "2026-12-15",
   "codes": [
     {
       "code": "ADIDASxPOKEMON",
       "reward": "Investigación temporal adidas × Pokémon",
       "expires": "2027-01-15",
       "source": "https://leekduck.com/events/"
+    },
+    {
+      "code": "COMMUNITYMAX10",
+      "reward": "10 Max Champiñones (no confirmado en todas las listas; algunas lo dan por caducado)",
+      "expires": "",
+      "source": "https://mein-mmo.de/en/pokemon-go-all-promo-codes-in-september-2026,790521/"
     },
     {
       "code": "POKEMONGOxCROCSxELECTRIFYING",
@@ -65,6 +71,13 @@
       "detail": "2 y 3 de enero: aprovecha para subir muchos rangos del GO Pass.",
       "until": "2027-01-03",
       "link": "https://leekduck.com/events/",
+      "kind": "evento"
+    },
+    {
+      "title": "Día de eclosiones 26 dic",
+      "detail": "Evento de eclosiones el 26 de diciembre: guarda huevos e incubadoras (la incubadora ilimitada del GO Pass Deluxe ayuda).",
+      "until": "2026-12-26",
+      "link": "https://www.vidaextra.com/rpg/pokemon-go-codigos-eventos-bonificaciones-recompensas-todos-pokemon-diciembre-2026",
       "kind": "evento"
     }
   ]
