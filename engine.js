@@ -209,6 +209,7 @@
   }
 
   function matchDex(dex, mon) {
+    if (mon._p) return mon._p;
     const fk = FORM_MAP[mon.form.toLowerCase()] || mon.form;
     const cands = dex.list.filter(p => !p.mega && (p.name.toLowerCase() === mon.name.toLowerCase() || (mon.id && p.id === mon.id)));
     if (!cands.length) return null;

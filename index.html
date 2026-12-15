@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Asistente PoGo</title>
-<meta name="claude:search" content="Asistente personal de Pokémon GO para el móvil: eventos en curso y próximos con consejos, jefes de incursión con sus mejores counters, ranking de atacantes por tipo calculado con datos del juego, análisis de la colección exportada de Poke Genie, progreso de nivel hasta 80 y control de gasto mensual. App de calendario y estrategia con barra de pestañas inferior, al estilo de una app nativa.">
+<meta name="claude:search" content="Asistente personal de Pokémon GO para el móvil: eventos en curso y próximos con consejos, jefes de incursión con sus mejores counters, ranking de atacantes por tipo calculado con datos del juego, lista rápida de atacantes, textos para el buscador del juego, códigos de regalo, análisis opcional de la colección de Poke Genie, progreso de nivel hasta 80 y control de gasto mensual. App de calendario y estrategia con barra de pestañas inferior, al estilo de una app nativa.">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#e3350d">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -105,6 +105,8 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;p
   </div>
   <h2>Lo que no te puedes perder (14 días)</h2>
   <div id="must" class="grid"></div>
+  <h2>Regalos, códigos y ofertas</h2>
+  <div id="promos" class="grid"></div>
   <h2>Avisos en tu calendario</h2>
   <div class="card">
     <p style="margin:0">Suscríbete una vez y los eventos aparecen solos en tu calendario, actualizados cada día desde Leek Duck. En Google Calendar, activa luego las notificaciones de ese calendario (Ajustes → el calendario → Notificaciones), porque Google no copia las alarmas de los calendarios suscritos.</p>
@@ -135,9 +137,13 @@ table{border-collapse:collapse;width:100%;font-size:14px}td,th{text-align:left;p
 </section>
 
 <section data-view="cuenta">
-  <h2>Tu colección</h2>
-  <div class="card" id="colbox"></div>
+  <h2>Lista rápida de atacantes</h2>
+  <div class="card" id="quick"></div>
+  <h2>Búsquedas para el juego</h2>
+  <div class="card" id="search"></div>
   <div id="colout"></div>
+  <h2>Importar desde Poke Genie</h2>
+  <div class="card" id="colbox"></div>
   <h2>Nivel 41 → 80</h2>
   <div id="level"></div>
   <h2>Shinies</h2>

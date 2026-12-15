@@ -98,7 +98,20 @@ function attackerRank(p, shadow) {
   }
   return best;
 }
-const ownedIds = () => new Set((S.col?.mons || []).map(m => S.dex && E.matchDex(S.dex, m)).filter(Boolean).map(p => p.id));
+function quickList() {
+  if (!S.dex) return [];
+  const seen = new Map();
+  for (const t of E.TYPES) for (const x of (S.tops[t] || []).filter(x => !x.p.mega).slice(0, 8)) {
+    if (!seen.has(x.label)) seen.set(x.label, { label: x.label, p: x.p, shadow: x.shadow, types: [t] }); else seen.get(x.label).types.push(t);
+  }
+  return [...seen.values()];
+}
+function quickMons() {
+  const q = ls.get('quick', {});
+  return quickList().filter(x => q[x.label]).map(x => ({ name: x.p.name, form: x.p.form, _p: x.p, ivs: [14, 14, 14], level: q[x.label], shadow: x.shadow, moves: [], cp: 0, quick: true }));
+}
+const allMons = () => (S.col?.mons || []).concat(quickMons());
+const ownedIds = () => new Set(allMons().map(m => S.dex && E.matchDex(S.dex, m)).filter(Boolean).map(p => p.id));
 function bossAdvice(name, canBeShiny, shadowHint, tierText) {
   const b = bossEntry(name, shadowHint); const out = { score: 0, tips: [], b, verdict: 'Calculando prioridad…' };
   const five = /5|mega|shadow|legend/i.test(tierText || '') || b?.p.legendary;
@@ -111,7 +124,7 @@ function bossAdvice(name, canBeShiny, shadowHint, tierText) {
   }
   if (canBeShiny) { out.score += five ? 2 : 1; out.tips.push(five ? 'Shiny disponible (~1 de 20 en incursiones de 5 estrellas).' : 'Puede salir shiny.'); }
   const owned = ownedIds();
-  if (S.col && !owned.has(b.p.id)) { out.score += 2; out.tips.push('No lo tienes en tu colección importada: entrada nueva de Pokédex.'); }
+  if (allMons().length && !owned.has(b.p.id)) { out.score += 2; out.tips.push('No lo tienes en tu colección importada: entrada nueva de Pokédex.'); }
   if (b.p.legendary && !b.mega) out.tips.push('Legendario: 3 caramelos XL garantizados por captura, perfectos para subirlo a 50.');
   out.verdict = out.score >= 4 ? 'Prioridad alta: usa varios pases remotos' : out.score >= 2 ? 'Merece algún pase remoto' : 'Opcional: solo si te sobran pases';
   return out;
@@ -178,7 +191,7 @@ function renderHoy() {
   $('#now').innerHTML = nowList.length ? nowList.map(([e, i]) => eventCard(e, i)).join('') + (soon.length ? `<div class="card"><h3>Próximas 72 horas</h3>${soon.map(([e]) => `<div class="meta"><b style="color:var(--ink)">${esc(e.name)}</b> · ${esc(when(e))}</div>`).join('')}</div>` : '') : '<div class="empty">No hay nada destacado en curso.</div>';
   const must = S.events.filter(e => e.s && e.s > now && e.s - now < 14 * 86400000).map(e => [e, eventInfo(e)]).filter(([, i]) => i.score >= 3).sort((a, b) => a[0].s - b[0].s);
   $('#must').innerHTML = must.length ? must.map(([e, i]) => eventCard(e, i)).join('') : '<div class="empty">Nada imprescindible en las próximas dos semanas.</div>';
-  renderRoutine();
+  renderRoutine(); renderPromos();
 }
 const ROUTINE = [
   ['egg', 'Abrir el Huevo de Aventura diario (1 km, 10.000 XP)'],
@@ -193,8 +206,33 @@ function renderRoutine() {
   const st = ls.get('routine', {}); const done = st.day === todayKey() ? st.done || {} : {};
   $('#routine').innerHTML = ROUTINE.map(([k, t]) => `<label class="check ${done[k] ? 'done' : ''}"><input type="checkbox" data-r="${k}" ${done[k] ? 'checked' : ''}><span>${esc(t)}</span></label>`).join('') + '<p class="note">Se reinicia cada día.</p>';
 }
+const CODES = [
+  ['POKEMONGOxCROCSxELECTRIFYING', 'Objeto de avatar (Crocs)'], ['POKEMONGOxCROCSxENCHANTING', 'Objeto de avatar (Crocs)'], ['POKEMONGOxCROCSxMELODY', 'Objeto de avatar (Crocs)'],
+  ['LEGOxPOKEMONGOxBERRIES', 'Objetos (LEGO, según Dexerto)'], ['LEGOxPOKEMONGOxCAP', 'Objeto de avatar (LEGO, según Dexerto)']
+];
+function renderPromos() {
+  const now = new Date();
+  const live = S.events.filter(e => !e.e || e.e > now);
+  const liveCodes = live.flatMap(e => (e.extraData?.promocodes || []).map(c => [c, e.name]));
+  const codes = liveCodes.concat(CODES.filter(([c]) => !liveCodes.some(([l]) => l === c)));
+  const partner = live.filter(e => ['research', 'timed-research'].includes(e.eventType) && (!e.s || e.s <= now));
+  const ending = live.filter(e => e.s && e.s <= now && e.e && e.e - now < 72 * 3600000 && eventInfo(e).score >= 1);
+  const soonFree = live.filter(e => /hatch day|unlimited|free|gratis|bonus|showcase|research day/i.test(e.name) && e.s && e.s > now && e.s - now < 14 * 86400000);
+  $('#promos').innerHTML = `
+    <div class="card"><h3>Códigos de regalo</h3><p class="note" style="margin:0">Cópialo y canjéalo en la web oficial (en iPhone no se puede dentro del juego). Comprobado el 15 dic 2026; alguno puede haber caducado.</p>
+      ${codes.map(([c, w]) => `<div class="check" style="justify-content:space-between;flex-wrap:wrap"><span><code>${esc(c)}</code><br><span class="meta">${esc(w)}</span></span><button class="btn soft" type="button" data-copy="${esc(c)}">Copiar</button></div>`).join('')}
+      <div class="btns"><a class="btn red" href="https://store.pokemongo.com/offer-redemption" target="_blank" rel="noopener">Canjear códigos</a><a class="btn soft" href="https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/" target="_blank" rel="noopener">Lista de códigos actualizada</a></div></div>
+    <div class="card"><h3>Gratis y por tiempo limitado</h3><ul class="tips">
+      ${partner.map(e => `<li><b>${esc(e.name)}</b>: investigación de colaboración (mira en Detalles cómo conseguirla), hasta ${esc(e.e ? fmtDay.format(e.e) : '?')}.</li>`).join('')}
+      ${ending.map(e => `<li><b>Se acaba pronto:</b> ${esc(e.name)} (${esc(rel(e))}).</li>`).join('')}
+      ${soonFree.map(e => `<li><b>Próximamente:</b> ${esc(e.name)}, ${esc(when(e))}.</li>`).join('')}
+      <li>Tienda web oficial: algunas ofertas y packs gratis salen solo ahí. Ábrela una vez por semana.</li>
+      <li>GO Pass gratuito: reclama los rangos cada semana, trae Caramelos Raros XL y encuentros.</li>
+      <li>Huevo de Aventura diario: 10.000 XP gratis cada día.</li></ul>
+      <div class="btns"><a class="btn soft" href="https://store.pokemongo.com/" target="_blank" rel="noopener">Abrir tienda web</a></div></div>`;
+}
 function renderCalFeeds() {
-  const feeds = [['gocal.ics', 'Todos los eventos'], ['gocal__raid_battles.ics', 'Incursiones'], ['gocal__community_day.ics', 'Días de la Comunidad'], ['gocal__raid_hour.ics', 'Horas de incursiones'], ['gocal__pokemon_spotlight_hour.ics', 'Horas destacadas']];
+  const feeds = [['gocal.ics', 'Todos los eventos'], ['gocal__raid_battles.ics', 'Incursiones'], ['gocal__community_day.ics', 'Días de la Comunidad'], ['gocal__raid_hour.ics', 'Horas de incursiones'], ['gocal__pokemon_spotlight_hour.ics', 'Horas destacadas'], ['gocal__twitch_drops.ics', 'Regalos de Twitch'], ['gocal__ticketed.ics', 'Eventos con ticket']];
   $('#calfeeds').innerHTML = `<div class="scroll"><table><thead><tr><th>Calendario</th><th>iPhone</th><th>Google</th></tr></thead><tbody>${feeds.map(([f, n]) =>
     `<tr><td>${n}</td><td><a href="webcal://${GOCAL}${f}">Suscribir</a></td><td><a href="https://calendar.google.com/calendar/render?cid=${encodeURIComponent('webcal://' + GOCAL + f)}" target="_blank" rel="noopener">Suscribir</a></td></tr>`).join('')}</tbody></table></div>
     <p class="note">Calendarios de GO Calendar (proyecto abierto que lee Leek Duck), con la hora local correcta. El enlace de Google se abre mejor desde Safari o el ordenador, porque la app de Google Calendar no admite suscripciones.</p>`;
@@ -267,9 +305,11 @@ function bossCard(r) {
   if (S.dex) {
     const c = E.rankVsBoss(S.dex, types, { top: 30 });
     const nm = c.filter(x => !x.p.mega).slice(0, 6), mg = c.filter(x => x.p.mega).slice(0, 2);
-    counters = `<div><b>Mejores counters</b>${nm.map((x, i) => rankRow(x, i)).join('')}${mg.length ? `<div class="meta" style="margin-top:6px">Mega recomendada: ${mg.map(x => esc(x.label)).join(' o ')}</div>` : ''}</div>`;
-    if (S.col) {
-      const own = S.col.mons.map(m => ({ m, p: E.matchDex(S.dex, m) })).filter(x => x.p).map(({ m, p }) => {
+    const ids = [...new Set(c.filter(x => !x.p.mega).slice(0, 15).map(x => x.p.id))].join(',');
+    counters = `<div><b>Mejores counters</b>${nm.map((x, i) => rankRow(x, i)).join('')}<div class="btns" style="margin-top:8px"><button class="btn soft" type="button" data-copy="${ids}">Copiar búsqueda de counters para el juego</button></div>${mg.length ? `<div class="meta" style="margin-top:6px">Mega recomendada: ${mg.map(x => esc(x.label)).join(' o ')}</div>` : ''}</div>`;
+    const mons = allMons();
+    if (mons.length) {
+      const own = mons.map(m => ({ m, p: E.matchDex(S.dex, m) })).filter(x => x.p).map(({ m, p }) => {
         const b = E.bestCombo(S.dex, p, { multOf: t => E.eff(t, types), level: m.level, ivs: m.ivs, shadow: m.shadow });
         return b && E.eff(b.cType, types) > 1 ? Object.assign(b, { p, label: (m.shadow ? 'Shadow ' : '') + p.label, m }) : null;
       }).filter(Boolean).sort((x, y) => y.er - x.er).slice(0, 6);
@@ -294,7 +334,7 @@ function renderTypeRank() {
   if (!S.dex) { $('#typerank').innerHTML = '<div class="empty">Cargando estadísticas del juego…</div>'; return; }
   const all = S.tops[S.type] || [];
   const owned = ownedIds();
-  const tag = x => S.col ? (owned.has(x.p.id) ? ' · lo tienes' : ' · te falta') : '';
+  const tag = x => allMons().length ? (owned.has(x.p.id) ? ' · lo tienes' : ' · te falta') : '';
   const nm = all.filter(x => !x.p.mega).slice(0, 10), mg = all.filter(x => x.p.mega).slice(0, 5);
   $('#typerank').innerHTML = `<div class="card"><h3>Atacantes normales y Oscuros</h3>${nm.map((x, i) => rankRow(x, i, tag(x).slice(3))).join('')}</div>
     <div class="card"><h3>Mega y Primigenios (uno por equipo)</h3>${mg.map((x, i) => rankRow(x, i)).join('') || '<p class="note">No hay Megas de este tipo.</p>'}</div>`;
@@ -304,16 +344,18 @@ function renderTypeRank() {
 function renderCuenta() {
   const c = S.col;
   $('#colbox').innerHTML = `${c ? `<div class="kpis"><div><div class="big">${c.mons.length}</div><div class="meta">Pokémon importados</div></div><div><div class="big">${new Set(c.mons.map(m => m.name)).size}</div><div class="meta">especies distintas</div></div><div><div class="big">${c.mons.filter(m => m.ivs[0] + m.ivs[1] + m.ivs[2] === 45).length}</div><div class="meta">100 % IV</div></div></div><p class="meta">Importado el ${esc(new Date(c.t).toLocaleDateString('es-ES'))}. Vuelve a importar cuando escanees más Pokémon.</p>`
-    : '<p style="margin:0">Importa tu colección desde Poke Genie y la app te dirá a quién subir, qué te falta y tus mejores counters en cada incursión. Nunca te pide la cuenta del juego: solo lee el archivo que tú exportas.</p>'}
+    : '<p style="margin:0"><b>Opcional.</b> Si usas Poke Genie, importa aquí su CSV para un análisis completo con tus IVs. Si no, la lista rápida de abajo es suficiente. La app nunca te pide la cuenta del juego.</p>'}
     <ol class="tips" style="padding-left:20px"><li>En Poke Genie, escanea tus Pokémon (o los que quieras analizar).</li><li>Exporta: menú de Poke Genie → Exportar CSV (en las versiones recientes requiere la mejora de pago "Scan Pro / quitar anuncios"). Guárdalo en Archivos.</li><li>Pulsa el botón y elige el archivo.</li></ol>
     <div class="btns"><label class="btn red" for="csv">${c ? 'Volver a importar CSV' : 'Importar CSV de Poke Genie'}</label><input id="csv" type="file" accept=".csv,text/csv,text/plain" hidden>${c ? '<button class="btn soft" type="button" id="delcol">Borrar colección</button>' : ''}</div>`;
-  if (!c || !S.dex) { $('#colout').innerHTML = ''; renderLevel(); renderShinies(); return; }
-  const an = E.analyzeCollection(S.dex, c.mons, S.tops);
+  renderQuick(); renderSearch();
+  const mons = allMons();
+  if (!mons.length || !S.dex) { $('#colout').innerHTML = ''; renderLevel(); renderShinies(); return; }
+  const an = E.analyzeCollection(S.dex, mons, S.tops);
   const typeSel = ls.get('coltype', 'Fighting');
   const rows = an.byType[typeSel] || [];
   const missing = dexMissing(an.owned);
-  $('#colout').innerHTML = `
-    <h3 style="margin:22px 0 10px">Qué subir primero</h3>
+  $('#colout').innerHTML = `<h2>Tu análisis</h2>
+    <h3 style="margin:0 0 10px">Qué subir primero</h3>
     ${an.upgrades.length ? `<div class="grid">${an.upgrades.slice(0, 9).map(u => `<div class="card"><div class="rank" style="border:0;padding:0"><span class="n">↑</span><img src="${SPRITE(u.p.id)}" alt="" loading="lazy"><div><b>${esc((u.m.shadow ? 'Shadow ' : '') + u.p.label)}</b><div class="meta">${esc(E.ES[u.type])} · nv ${u.m.level} · IV ${u.m.ivs.join('/')}</div></div><span></span></div>
       <div class="meta">Ahora rinde el ${Math.round(u.pctNow * 100)} % del mejor atacante normal; a nivel 40, el ${Math.round(u.pct40 * 100)} %.</div><div class="bar"><i style="width:${Math.min(100, u.pct40 * 100)}%"></i></div></div>`).join('')}</div>`
       : '<div class="empty">No veo mejoras claras: o ya están subidos o no tienes atacantes top escaneados.</div>'}
@@ -323,8 +365,45 @@ function renderCuenta() {
     <p class="note">Poke Genie casi nunca guarda los ataques, así que la app supone el mejor movimiento posible de cada Pokémon. Si no lo tiene, usa una MT.</p>
     <h3 style="margin:22px 0 10px">Pokédex: te faltan ${missing.all} especies</h3>
     ${missing.now.length ? `<div class="card"><b>Disponibles ahora o en eventos próximos</b><div class="mons">${missing.now.map(monChip).join('')}</div></div>` : '<div class="empty">Ninguna de las especies que te faltan aparece en los eventos y listas actuales.</div>'}
-    <p class="note">Solo cuenta lo que has escaneado con Poke Genie: si no escaneaste algo, saldrá como que falta.</p>`;
+    <p class="note">Solo cuenta lo que has importado o marcado en la lista rápida: si algo no está, saldrá como que falta.</p>`;
   renderLevel(); renderShinies();
+}
+const LV = [[0, 'No lo tengo'], [25, 'Sí, nivel bajo'], [35, 'Nivel 30–35'], [40, 'Nivel 40'], [45, 'Nivel 45'], [50, 'Nivel 50']];
+function renderQuick() {
+  const box = $('#quick'); if (!box) return;
+  if (!S.dex) { box.innerHTML = '<div class="empty">Cargando el ranking…</div>'; return; }
+  const q = ls.get('quick', {}); const ft = ls.get('qtype', 'all');
+  const list = quickList().filter(x => ft === 'all' || x.types.includes(ft));
+  const have = quickList().filter(x => q[x.label]).length;
+  box.innerHTML = `<p style="margin:0">Los mejores atacantes del juego ahora mismo. Marca los que tienes y a qué nivel: con eso la app ya sabe tu equipo para cada incursión y qué subir. <b>${have}</b> marcados.</p>
+    <p class="note">Truco: copia la búsqueda "Atacantes top" de abajo, pégala en el buscador de tu almacenamiento del juego y verás de golpe cuáles tienes.</p>
+    <div class="seg"><button type="button" data-qt="all" class="${ft === 'all' ? 'on' : ''}">Todos</button>${E.TYPES.map(t => `<button type="button" data-qt="${t}" class="${ft === t ? 'on' : ''}">${E.ES[t]}</button>`).join('')}</div>
+    <div class="grid">${list.map(x => `<div class="rank" style="grid-template-columns:40px minmax(0,1fr)"><img src="${SPRITE(x.p.id)}" alt="" loading="lazy" onerror="this.style.visibility='hidden'"><div><b>${esc(x.label)}</b><div class="meta">${x.types.map(t => E.ES[t]).join(', ')}</div>
+      <select class="in" style="width:100%;margin-top:4px" data-q="${esc(x.label)}">${LV.map(([v, n]) => `<option value="${v}" ${Number(q[x.label] || 0) === v ? 'selected' : ''}>${n}</option>`).join('')}</select></div></div>`).join('')}</div>`;
+}
+const KW = { es: { shiny: 'variocolor', lucky: 'suerte', shadow: 'oscuro', legendary: 'legendario', mythical: 'singular', costume: 'disfraz', fav: 'favorito' }, en: { shiny: 'shiny', lucky: 'lucky', shadow: 'shadow', legendary: 'legendary', mythical: 'mythical', costume: 'costume', fav: 'favorite' } };
+function searchStrings() {
+  const k = KW[ls.get('kwlang', 'es')];
+  const topIds = [...new Set(quickList().map(x => x.p.id))];
+  const tIds = [...new Set((S.tops[S.type] || []).filter(x => !x.p.mega).slice(0, 10).map(x => x.p.id))];
+  const avail = [...availableMons().values()].map(m => S.dex && S.dex.list.find(p => !p.mega && p.name.toLowerCase() === baseName(m.name))).filter(Boolean);
+  return [
+    ['Atacantes top (todos los tipos)', 'Te enseña cuáles de los mejores atacantes del juego tienes. Úsalo para rellenar la lista rápida.', topIds.join(',')],
+    [`Atacantes top de tipo ${E.ES[S.type]}`, 'Cambia el tipo en la pestaña Incursiones → Mejores atacantes.', tIds.join(',')],
+    ['Atacantes top Oscuros', 'Tus Oscuros que están en el ranking: no los purifiques.', topIds.join(',') + '&' + k.shadow],
+    ['Transferir sin miedo', '0 y 1 estrella que no son shiny, legendarios, singulares, con suerte, oscuros, disfrazados ni favoritos, y que no están en el ranking. Revísalo antes de borrar.', `0*,1*&!${k.shiny}&!${k.legendary}&!${k.mythical}&!${k.lucky}&!${k.shadow}&!${k.costume}&!${k.fav}` + topIds.map(i => '&!' + i).join('')],
+    ['Guardar para intercambios', '3 y 4 estrellas repetidos que no son shiny ni legendarios: buenos para intercambiar con amigos y buscar suerte.', `3*,4*&!${k.shiny}&!${k.legendary}&!${k.mythical}&!${k.lucky}`],
+    ['¿Tengo lo que sale ahora?', 'Especies de las incursiones, huevos e investigaciones actuales. Las que no aparezcan son las que te faltan.', [...new Set(avail.map(p => p.id))].join(',')]
+  ];
+}
+function renderSearch() {
+  const box = $('#search'); if (!box) return;
+  if (!S.dex) { box.innerHTML = ''; return; }
+  const lang = ls.get('kwlang', 'es');
+  box.innerHTML = `<p style="margin:0">Copia un texto, abre tu almacenamiento de Pokémon en el juego, pulsa la lupa y pégalo. El juego te enseña justo esos Pokémon de tu cuenta.</p>
+    <div class="seg"><button type="button" data-kw="es" class="${lang === 'es' ? 'on' : ''}">Juego en español</button><button type="button" data-kw="en" class="${lang === 'en' ? 'on' : ''}">Juego en inglés</button></div>
+    ${searchStrings().map(([t, d, v]) => `<div class="card" style="background:var(--bg);border:1px solid var(--line)"><h3>${esc(t)}</h3><div class="meta">${esc(d)}</div><code style="font-size:13px;max-height:60px;overflow:auto;display:block">${esc(v)}</code><div class="btns"><button class="btn red" type="button" data-copy="${esc(v)}">Copiar</button></div></div>`).join('')}
+    <p class="note">Los números son de la Pokédex y funcionan en cualquier idioma. Si una palabra como "variocolor" no funciona en tu juego, cambia a "Juego en inglés".</p>`;
 }
 function baseName(n) { return n.replace(/^Shadow |^Mega |^Primal /, '').replace(/ \(.*\)$/, '').replace(/^(Alolan|Galarian|Hisuian|Paldean) /, '').replace(/ [XY]$/, '').trim().toLowerCase(); }
 function availableMons() {
@@ -378,12 +457,12 @@ function renderLevel() {
 }
 
 // ---------- Gasto ----------
-const PRESETS = [['Monedas tienda web', 10], ['GO Pass Deluxe', 8.49], ['Ticket Día de la Comunidad', 2.09], ['Pases remotos (tienda web)', 3.19], ['Ticket GO Tour Global', 15], ['Otro', 0]];
+const PRESETS = [['GO Pass Deluxe', 8.49], ['Monedas tienda web', 10], ['Ticket Día de la Comunidad', 2.09], ['Pases remotos (tienda web)', 3.19], ['Ticket GO Tour Global', 15], ['Otro', 0]];
 function renderGasto() {
   const log = ls.get('spend', []); const mk = monthKey(); const budget = ls.get('budget', 10);
   const mine = log.filter(x => x.m === mk); const spent = mine.reduce((a, b) => a + b.v, 0);
   const left = budget - spent;
-  const focus = ls.get('focus', 'raids');
+  let focus = ls.get('focus', 'pase'); if (focus === 'nivel') focus = 'pase';
   const plan = monthPlan(focus, left);
   $('#budget').innerHTML = `<div class="hero" style="margin-top:0"><div class="card ${left < 0 ? 'hot' : ''}">
       <div class="kpis"><div><div class="big">${left.toFixed(2).replace('.', ',')} €</div><div class="meta">te quedan este mes de ${budget} €</div></div><div><div class="big">${spent.toFixed(2).replace('.', ',')} €</div><div class="meta">gastado en ${esc(new Intl.DateTimeFormat('es-ES', { month: 'long' }).format(new Date()))}</div></div></div>
@@ -395,7 +474,7 @@ function renderGasto() {
       <p class="note">Los importes de la lista son orientativos (precios en dólares de 2026 pasados a euros). Corrígelos con lo que veas en la tienda.</p>
     </div>
     <div class="card"><h3>Tu plan para este mes</h3>
-      <div class="seg" style="margin:0"><button type="button" data-focus="raids" class="${focus === 'raids' ? 'on' : ''}">Mes de incursiones y shinies</button><button type="button" data-focus="nivel" class="${focus === 'nivel' ? 'on' : ''}">Mes de subir nivel</button></div>
+      <div class="seg" style="margin:0"><button type="button" data-focus="pase" class="${focus === 'pase' ? 'on' : ''}">Mes normal (GO Pass)</button><button type="button" data-focus="raids" class="${focus === 'raids' ? 'on' : ''}">Mes de incursiones</button></div>
       <ul class="tips">${plan.map(p => `<li>${esc(p)}</li>`).join('')}</ul></div></div>
     <h2>Qué rinde más por cada euro</h2>
     <div class="grid">${VALUE.map(([t, d, k]) => `<div class="card"><div class="tags"><span class="tag ${k === 'sí' ? 'red' : k === 'a veces' ? 'gold' : ''}">${esc(k)}</span></div><h3>${esc(t)}</h3><div class="meta">${esc(d)}</div></div>`).join('')}</div>
@@ -404,29 +483,32 @@ function renderGasto() {
   coinCalc();
 }
 const VALUE = [
-  ['Monedas de gimnasio', 'Gratis: hasta 50 al día, unas 1.500 al mes si defiendes a diario. Dan para 8–9 pases remotos al mes.', 'sí'],
-  ['Comprar en la tienda web oficial', 'Da en torno a un 8 % más de monedas que la App Store por el mismo dinero. Compra siempre ahí, nunca dentro de la app.', 'sí'],
-  ['Pases remotos en pack de 3', '525 monedas (175 cada uno) frente a 195 sueltos. Cada incursión remota te sale por unos 1,5–1,8 €.', 'sí'],
-  ['GO Pass Deluxe', 'Unos 8 US$. Más regalos al día, incubadoras y bonus de XP: compensa en tu mes de subir nivel, no todos los meses.', 'a veces'],
-  ['Ticket de Día de la Comunidad', 'Unos 2 US$ (5 US$ el resumen de diciembre). Buena relación si vas a jugar las 3 horas.', 'a veces'],
-  ['Ticket de Día de incursiones', 'Sus pases extra salen de girar gimnasios: solo sirven en persona. Jugando en remoto no compensa.', 'no'],
-  ['Ticket global del GO Tour', 'Más shinies, bonus e investigación. Precio aún sin confirmar (se habla de unos 15 US$). Ahorra el mes anterior.', 'a veces'],
-  ['Cajas de la tienda, espacio y revendedores', 'Las cajas Ultra traen pases que no puedes usar en remoto. El espacio solo si no puedes más. Nunca compres monedas a terceros: es motivo de baneo.', 'no']
+  ['GO Pass Deluxe', 'Unos 8 US$ al mes. Trae cosas que con monedas saldrían caras o no se pueden comprar: incubadora temporal y súper incubadora, más encuentros, más regalos al día (más XP de amistad) y bonus de XP y polvo al eclosionar. Es lo que más rinde para subir del 41.', 'sí'],
+  ['Monedas de gimnasio', 'Gratis: hasta 50 al día, unas 1.500 al mes si defiendes a diario. Dan para 8–9 pases remotos al mes: esta es tu fuente de pases.', 'sí'],
+  ['Ticket de Día de la Comunidad', 'Unos 2 US$. Si te queda margen tras el GO Pass y vas a jugar las 3 horas, es buena compra.', 'a veces'],
+  ['Comprar monedas (tienda web)', '10 € dan unos 7 pases remotos más (≈ 1,4–1,5 € por incursión). Solo compensa el mes en que sale un jefe que quieres de verdad o si el Deluxe de ese mes es flojo. Si compras, siempre en la tienda web.', 'a veces'],
+  ['Ticket global del GO Tour', 'Más shinies, bonus e investigación. Precio sin confirmar (se habla de unos 15 US$). Ese mes sustituye al GO Pass, no se suma.', 'a veces'],
+  ['Pases de combate premium', 'Vienen en el pack Deluxe y en las cajas, pero solo sirven en persona: en PokeRaid necesitas pases remotos. No pagues por ellos.', 'no'],
+  ['Ticket de Día de incursiones', 'Sus pases extra salen de girar gimnasios: solo valen en persona. Jugando en remoto no compensa.', 'no'],
+  ['Cajas, espacio y revendedores', 'Las cajas traen sobre todo pases que no usas en remoto. El espacio solo si no puedes más. Nunca compres monedas a terceros: es motivo de baneo.', 'no']
 ];
 function monthPlan(focus, left) {
   const now = new Date(); const out = [];
   const in45 = S.events.filter(e => e.s && e.s > now && e.s - now < 45 * 86400000);
   const tour = in45.find(e => e.eventType === 'pokemon-go-tour' && /global/i.test(e.name));
-  const raidDay = in45.filter(e => e.eventType === 'raid-day');
-  out.push('Gasta tus monedas de gimnasio en packs de 3 pases remotos y guárdalos para los mejores jefes (marcados como Prioridad).');
-  if (focus === 'raids') {
-    out.push('Pon tus euros en monedas de la tienda web: unos 6–7 pases remotos más al mes.');
-    if (raidDay.length) out.push(`Día de incursiones el ${fmtDay.format(raidDay[0].s)}: concentra ahí tus pases (shiny ~1/10). No compres el ticket si juegas en remoto.`);
+  const raidDay = in45.filter(e => e.eventType === 'raid-day' && !/clone|armored/i.test(e.name));
+  const pass = S.events.find(e => e.eventType === 'go-pass' && e.s && e.s <= now && e.e && e.e > now);
+  const cd = in45.find(e => e.eventType === 'community-day');
+  out.push('Tus pases remotos salen de las monedas de gimnasio: defiende cada día para llegar a las 50 y compra packs de 3 (525).');
+  if (focus === 'pase') {
+    out.push(`Compra el GO Pass Deluxe${pass ? ' de "' + pass.name.replace('GO Pass: ', '') + '" (termina el ' + fmtDay.format(pass.e) + ')' : ' del mes'} en la tienda web. Cómpralo al principio del pase: así aprovechas todas las semanas de bonus.`);
+    out.push('Usa sus incubadoras en huevos de 10 km y súbete amistades con los regalos extra: es XP que no se compra con monedas.');
+    if (cd) out.push(`Si te quedan unos 2 €: ticket del ${cd.name} (${fmtDay.format(cd.s)}).`);
   } else {
-    out.push('Compra el GO Pass Deluxe (más regalos y bonus de XP) y un ticket de Día de la Comunidad para evolucionar en masa con Huevo Suerte.');
-    out.push('Prepara amistades a punto de Mejores Amigos y súbelas a la vez con un Huevo Suerte.');
+    out.push('Este mes sáltate el Deluxe y pon los 10 € en monedas de la tienda web: unos 7 pases remotos más.');
+    if (raidDay.length) out.push(`Día de incursiones el ${fmtDay.format(raidDay[0].s)}: concentra ahí tus pases. No compres el ticket si juegas en remoto.`);
   }
-  if (tour) out.push(`El GO Tour Global es el ${fmtDay.format(tour.s)}: si quieres el ticket, guarda este mes lo que te sobre, porque supera tu tope de 10 €.`);
+  if (tour) out.push(`El GO Tour Global es el ${fmtDay.format(tour.s)}: si quieres el ticket, ese mes sustituye al GO Pass.`);
   if (left <= 0) out.push('Ya has llegado al límite de este mes: el resto, con monedas gratis.');
   return out;
 }
@@ -452,7 +534,7 @@ document.addEventListener('click', e => {
   else if (t.id === 'myics') myICS();
   else if (t.dataset.evf) { S.evFilter = t.dataset.evf; ls.set('evf', S.evFilter); renderEventos(); }
   else if (t.dataset.tier) { S.tier = t.dataset.tier; renderRaids(); }
-  else if (t.dataset.type) { S.type = t.dataset.type; ls.set('type', S.type); renderTypeRank(); }
+  else if (t.dataset.type) { S.type = t.dataset.type; ls.set('type', S.type); renderTypeRank(); renderSearch(); }
   else if (t.dataset.shiny) { const k = t.dataset.shiny; S.shiny.has(k) ? S.shiny.delete(k) : S.shiny.add(k); ls.set('shiny', [...S.shiny]); renderShinies(); }
   else if (t.id === 'delcol') { S.col = null; ls.set('col', null); renderAll(); toast('Colección borrada'); }
   else if (t.id === 'lvsave') {
@@ -467,10 +549,17 @@ document.addEventListener('click', e => {
     const log = ls.get('spend', []); log.push({ id: Date.now(), m: monthKey(), n: sel.options[sel.selectedIndex].text, v }); ls.set('spend', log); renderGasto(); toast('Compra apuntada');
   }
   else if (t.dataset.del) { ls.set('spend', ls.get('spend', []).filter(x => String(x.id) !== t.dataset.del)); renderGasto(); }
+  else if (t.dataset.copy != null) {
+    const v = t.dataset.copy;
+    (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => toast('Copiado: pégalo en el juego'), () => { window.prompt ? window.prompt('Copia este texto', v) : toast(v); });
+  }
+  else if (t.dataset.qt) { ls.set('qtype', t.dataset.qt); renderQuick(); }
+  else if (t.dataset.kw) { ls.set('kwlang', t.dataset.kw); renderSearch(); }
   else if (t.dataset.focus) { ls.set('focus', t.dataset.focus); renderGasto(); }
 });
 document.addEventListener('change', async e => {
   const t = e.target;
+  if (t.dataset.q) { const q = ls.get('quick', {}); const v = Number(t.value); if (v) q[t.dataset.q] = v; else delete q[t.dataset.q]; ls.set('quick', q); renderCuenta(); renderRaids(); return; }
   if (t.dataset.r) { const st = ls.get('routine', {}); const done = st.day === todayKey() ? st.done || {} : {}; done[t.dataset.r] = t.checked; ls.set('routine', { day: todayKey(), done }); renderRoutine(); }
   else if (t.id === 'spitem') $('#spval').value = t.value;
   else if (t.id === 'coins') coinCalc();
