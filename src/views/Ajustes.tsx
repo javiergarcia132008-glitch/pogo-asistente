@@ -4,6 +4,7 @@ import { wipeAll } from '../data/storage';
 import { Btn, Card, Section, Seg } from '../ui/components';
 import { live, liveState, promos, refresh, theme, toast } from '../state/store';
 import { ICS_FEEDS, downloadICS } from './shared';
+import { PushCard } from './PushCard';
 
 export function Ajustes() {
   const l = live.value;
@@ -14,10 +15,7 @@ export function Ajustes() {
       </Section>
       <Section title="Avisos">
         <div class="stack">
-          <Card>
-            <h3>Notificaciones push</h3>
-            <p class="meta" style={{ margin: 0 }}>Próximamente: avisos en el iPhone el día antes y 1 h antes de lo imprescindible. Necesitan que añadas la app a la pantalla de inicio.</p>
-          </Card>
+          <PushCard />
           <Card>
             <h3>Mi calendario de lo importante</h3>
             <p class="meta" style={{ margin: 0 }}>Descarga los eventos imprescindibles y recomendados con aviso el día antes y 30 min antes. Ábrelo en el iPhone para añadirlo a Calendario.</p>

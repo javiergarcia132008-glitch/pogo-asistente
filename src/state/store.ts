@@ -12,6 +12,8 @@ import type { PType } from '../engine/types';
 import type { LevelState } from '../engine/xp';
 import { cachedLive, fetchLive, loadDexRaw, loadPromos } from '../data/sources';
 import { big, loadBig, prefs } from '../data/storage';
+import { eventInfo } from '../engine/advice';
+import { DEFAULT_PUSH_PREFS, updatePush, type Prio, type PushCreds, type PushPrefs } from '../data/push';
 
 // ---------- Preferencias persistentes ----------
 function persisted<T>(key: string, d: T) {
@@ -132,3 +134,30 @@ export async function copy(text: string) {
   try { await navigator.clipboard.writeText(text); toast('Copiado: pégalo en el juego'); }
   catch { window.prompt('Copia este texto', text); }
 }
+
+// ---------- Avisos push ----------
+export const pushCreds = persisted<PushCreds | null>('push', null);
+export const pushPrefs = persisted<PushPrefs>('pushprefs', DEFAULT_PUSH_PREFS);
+
+/** Prioridad de cada evento de las próximas 2 semanas tal como la calcula la app (con tus atacantes y Pokédex). */
+export const pushPrio = computed<Prio>(() => {
+  const c = ctx.value, n = +c.now;
+  const out: Prio = {};
+  for (const e of events.value) {
+    if (!e.s || (e.e && +e.e <= n) || +e.s - n > 14 * 86400000) continue;
+    const i = eventInfo(c, e);
+    out[e.eventID] = { s: i.score, ...(i.tips[0] ? { tip: i.tips[0].slice(0, 200) } : {}) };
+  }
+  return out;
+});
+
+// Sube la prioridad al servicio cuando cambia (solo con las estadísticas ya cargadas, para que sea fiable).
+let lastPrio = prefs.get('pushsync', '');
+effect(() => {
+  const c = pushCreds.value, p = pushPrio.value;
+  if (!c || dexState.value !== 'ok' || !Object.keys(p).length) return;
+  const sig = JSON.stringify(p);
+  if (sig === lastPrio) return;
+  lastPrio = sig;
+  void updatePush(c, pushPrefs.peek(), p).then(() => prefs.set('pushsync', sig)).catch(() => { lastPrio = ''; });
+});

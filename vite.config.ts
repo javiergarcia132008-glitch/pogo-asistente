@@ -23,5 +23,5 @@ export default defineConfig({
   base: '/pogo-asistente/',
   plugins: [preact(), promos()],
   build: { target: 'es2022', sourcemap: false },
-  test: { environment: 'node', include: ['src/**/*.test.ts'] },
+  test: { environment: 'node', include: ['src/**/*.test.ts', 'worker/src/**/*.test.ts'] },
 });

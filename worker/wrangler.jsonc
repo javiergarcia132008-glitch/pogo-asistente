@@ -1,0 +1,19 @@
+{
+  // Servicio de avisos push del Asistente PoGo. Ver ../CLAUDE.md.
+  "$schema": "node_modules/wrangler/config-schema.json",
+  "name": "pogo-avisos",
+  "main": "src/index.ts",
+  "compatibility_date": "2026-12-01",
+  "send_metrics": false,
+  "workers_dev": true,
+  "preview_urls": false,
+  "triggers": { "crons": ["*/15 * * * *"] },
+  "kv_namespaces": [{ "binding": "KV", "id": "PENDIENTE" }],
+  "vars": {
+    "APP_ORIGIN": "https://javiergarcia132008-glitch.github.io",
+    "APP_URL": "https://javiergarcia132008-glitch.github.io/pogo-asistente/",
+    "VAPID_PUBLIC": "PENDIENTE",
+    "MAX_SUBS": "10"
+  },
+  "observability": { "enabled": false }
+}
