@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-15",
+  "updated": "2026-12-16",
   "codes": [
     {
       "code": "ADIDASxPOKEMON",
@@ -42,12 +42,18 @@
       "reward": "Objeto de avatar (LEGO, no confirmado en todas las listas)",
       "expires": "",
       "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"
+    },
+    {
+      "code": "FENDIxFRGMTxPOKEMON",
+      "reward": "Sudadera de avatar FENDI x FRGMT (no confirmado en todas las listas; puede estar caducado)",
+      "expires": "",
+      "source": "https://www.vidaextra.com/rpg/pokemon-go-codigos-eventos-bonificaciones-recompensas-todos-pokemon-diciembre-2026"
     }
   ],
   "offers": [
     {
       "title": "Límite de incursiones remotas: 20 al día",
-      "detail": "Del vie 18 dic 11:00 al dom 20 dic 10:59 por el Día de incursiones de Mewtwo Acorazado. Buen momento para gastar pases remotos acumulados.",
+      "detail": "Del vie 18 dic 11:00 al dom 20 dic 10:59 (hora de España). Sábado 19 dic, 23:00-02:00 (14:00-17:00 hora local del juego, ajusta a tu zona): Mewtwo Acorazado y clones. Ticket Ultra Box 4,99 US$ con un pase premium; sin jefes de temporada ese día.",
       "until": "2026-12-20",
       "link": "https://pokemongo.com/news/clone-special-raid-day-2026",
       "kind": "evento"
@@ -63,7 +69,14 @@
       "title": "Límite de intercambios con suerte de 45 a 55",
       "detail": "Durante el evento de Año Nuevo, desde el 29 dic a las 19:00.",
       "until": "2027-01-04",
-      "link": "https://leekduck.com/events/",
+      "link": "https://pokemongohub.net/post/news/pokemon-go-increases-guaranteed-lucky-trade-limit-to-55-adds-2021-pokemon/",
+      "kind": "evento"
+    },
+    {
+      "title": "Evento Vacaciones de invierno (22-28 dic)",
+      "detail": "Con el GO Pass del evento: 1/2 distancia de eclosión (rango 1), doble polvo al abrir regalos con Deluxe y 1,5× XP en incursiones (rango 20; según una fuente es gratis). Pase gratis automático el 22 dic a las 10:00.",
+      "until": "2026-12-28",
+      "link": "https://pokemongo.com/news/winter-holiday-2026",
       "kind": "evento"
     },
     {
@@ -74,10 +87,10 @@
       "kind": "evento"
     },
     {
-      "title": "Día de eclosiones 26 dic",
-      "detail": "Evento de eclosiones el 26 de diciembre: guarda huevos e incubadoras (la incubadora ilimitada del GO Pass Deluxe ayuda).",
+      "title": "Día de eclosiones de Chingling (26 dic)",
+      "detail": "Sáb 26 dic 11:00-17:00 hora local: doble caramelo al eclosionar y mitad de distancia, mejores opciones de shiny. Investigación gratis con incubadora y 5.000 XP. Guarda huevos de 2 km.",
       "until": "2026-12-26",
-      "link": "https://www.vidaextra.com/rpg/pokemon-go-codigos-eventos-bonificaciones-recompensas-todos-pokemon-diciembre-2026",
+      "link": "https://pokemongo.com/news/chingling-hatch-day-2026",
       "kind": "evento"
     }
   ]
