@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-19",
+  "updated": "2026-12-22",
   "codes": [
     {
       "code": "ADIDASxPOKEMON",
@@ -52,18 +52,18 @@
   ],
   "offers": [
     {
-      "title": "Límite de incursiones remotas: 20 al día",
-      "detail": "Del vie 18 dic 11:00 al dom 20 dic 10:59 (hora de España). Sáb 19 dic, 14:00-17:00 hora local: Mewtwo Acorazado y clones. Ticket Ultra Box 4,99 US$ con un pase premium; sin jefes de temporada ese día.",
-      "until": "2026-12-20",
-      "link": "https://pokemongo.com/news/clone-special-raid-day-2026",
-      "kind": "evento"
-    },
-    {
       "title": "GO Pass: December",
       "detail": "Pase gratuito con Kyurem y Caramelo Raro XL; Deluxe unos 8 US$ con incubadoras y más regalos al día.",
       "until": "2027-01-05",
       "link": "https://pokemongo.com/news/go-pass-december-2026",
       "kind": "pase"
+    },
+    {
+      "title": "Duolingo × Pokémon GO: código de investigación gratis",
+      "detail": "Solo si ya te uniste a «Duo's Pokémon Party» (el plazo para apuntarse acabó el 21 dic): completa lecciones en 7 días distintos y reclama el código hasta el 29 dic a las 23:59; canjéalo en la tienda web y termina la investigación antes del 31 dic.",
+      "until": "2026-12-31",
+      "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
+      "kind": "codigo"
     },
     {
       "title": "Límite de intercambios con suerte de 45 a 55",
