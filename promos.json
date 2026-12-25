@@ -1,11 +1,11 @@
 {
-  "updated": "2026-12-22",
+  "updated": "2026-12-25",
   "codes": [
     {
       "code": "ADIDASxPOKEMON",
-      "reward": "Investigación temporal adidas × Pokémon",
+      "reward": "Zapatillas adidas de avatar (hasta 15 ene 2027)",
       "expires": "2027-01-15",
-      "source": "https://leekduck.com/events/"
+      "source": "https://gameboost.com/de/blog/pokemon-go-codes"
     },
     {
       "code": "COMMUNITYMAX10",
@@ -15,8 +15,8 @@
     },
     {
       "code": "POKEMONGOxCROCSxELECTRIFYING",
-      "reward": "Objeto de avatar (Crocs)",
-      "expires": "",
+      "reward": "Pikachu Classic Clog (objeto de avatar, Crocs)",
+      "expires": "2027-12-31",
       "source": "https://www.dexerto.com/pokemon/pokemon-go-promo-codes-free-items-1350276/"
     },
     {
@@ -52,24 +52,10 @@
   ],
   "offers": [
     {
-      "title": "GO Pass: December",
-      "detail": "Pase gratuito con Kyurem y Caramelo Raro XL; Deluxe unos 8 US$ con incubadoras y más regalos al día.",
-      "until": "2027-01-05",
-      "link": "https://pokemongo.com/news/go-pass-december-2026",
-      "kind": "pase"
-    },
-    {
-      "title": "Duolingo × Pokémon GO: código de investigación gratis",
-      "detail": "Solo si ya te uniste a «Duo's Pokémon Party» (el plazo para apuntarse acabó el 21 dic): completa lecciones en 7 días distintos y reclama el código hasta el 29 dic a las 23:59; canjéalo en la tienda web y termina la investigación antes del 31 dic.",
-      "until": "2026-12-31",
-      "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
-      "kind": "codigo"
-    },
-    {
-      "title": "Límite de intercambios con suerte de 45 a 55",
-      "detail": "Durante el evento de Año Nuevo, desde el 29 dic a las 19:00.",
-      "until": "2027-01-04",
-      "link": "https://pokemongohub.net/post/news/pokemon-go-increases-guaranteed-lucky-trade-limit-to-55-adds-2021-pokemon/",
+      "title": "Día de eclosiones de Chingling (26 dic)",
+      "detail": "Sáb 26 dic 11:00-17:00 hora local: doble caramelo al eclosionar y mitad de distancia, mejores opciones de shiny. Investigación gratis con incubadora y 5.000 XP. Guarda huevos de 2 km.",
+      "until": "2026-12-26",
+      "link": "https://pokemongo.com/news/chingling-hatch-day-2026",
       "kind": "evento"
     },
     {
@@ -80,18 +66,46 @@
       "kind": "evento"
     },
     {
-      "title": "Puntos de GO Pass ilimitados",
-      "detail": "2 y 3 de enero: aprovecha para subir muchos rangos del GO Pass.",
+      "title": "Duolingo × Pokémon GO: código de investigación gratis",
+      "detail": "Solo si ya te uniste a «Duo's Pokémon Party» (el plazo para apuntarse acabó el 21 dic): completa lecciones en 7 días distintos y reclama el código hasta el 29 dic a las 23:59; canjéalo en la tienda web y termina la investigación antes del 31 dic.",
+      "until": "2026-12-31",
+      "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
+      "kind": "codigo"
+    },
+    {
+      "title": "Puntos de GO Pass ilimitados (2-3 ene)",
+      "detail": "Sin límite diario de puntos de GO Pass del sáb 2 ene 00:00 al dom 3 ene 23:59: sube muchos rangos del pase de diciembre.",
       "until": "2027-01-03",
-      "link": "https://leekduck.com/events/",
+      "link": "https://pokemongo.com/news/go-pass-december-2026",
       "kind": "evento"
     },
     {
-      "title": "Día de eclosiones de Chingling (26 dic)",
-      "detail": "Sáb 26 dic 11:00-17:00 hora local: doble caramelo al eclosionar y mitad de distancia, mejores opciones de shiny. Investigación gratis con incubadora y 5.000 XP. Guarda huevos de 2 km.",
-      "until": "2026-12-26",
-      "link": "https://pokemongo.com/news/chingling-hatch-day-2026",
+      "title": "Límite de intercambios con suerte de 45 a 55",
+      "detail": "Durante el evento de Año Nuevo, desde el 29 dic a las 19:00.",
+      "until": "2027-01-04",
+      "link": "https://pokemongohub.net/post/news/pokemon-go-increases-guaranteed-lucky-trade-limit-to-55-adds-2021-pokemon/",
       "kind": "evento"
+    },
+    {
+      "title": "Año Nuevo 2027 (29 dic-4 ene)",
+      "detail": "Dos prendas de avatar gratis, más posibilidades de shiny de Abra, Aipom y Popplio y raids de 1★ con Hoothoot. Sin bonus de raids confirmado.",
+      "until": "2027-01-04",
+      "link": "https://pokemongo.com/news/new-years-2027",
+      "kind": "gratis"
+    },
+    {
+      "title": "GO Pass: December",
+      "detail": "Pase gratuito con Kyurem y Caramelo Raro XL; Deluxe unos 8 US$ con incubadoras y más regalos al día.",
+      "until": "2027-01-05",
+      "link": "https://pokemongo.com/news/go-pass-december-2026",
+      "kind": "pase"
+    },
+    {
+      "title": "Maratón invernal: Calentamiento (5-11 ene)",
+      "detail": "Pase del evento gratis automático; Deluxe unos 4,99 US$ (XP triple en poképaradas rango 10). Sin límite de puntos de GO Pass del 9 al 11 ene.",
+      "until": "2027-01-11",
+      "link": "https://pokemongo.com/news/winter-marathon-warming-up-2027",
+      "kind": "pase"
     }
   ]
 }
