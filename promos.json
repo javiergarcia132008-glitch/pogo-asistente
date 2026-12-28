@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-25",
+  "updated": "2026-12-28",
   "codes": [
     {
       "code": "ADIDASxPOKEMON",
@@ -52,13 +52,6 @@
   ],
   "offers": [
     {
-      "title": "Día de eclosiones de Chingling (26 dic)",
-      "detail": "Sáb 26 dic 11:00-17:00 hora local: doble caramelo al eclosionar y mitad de distancia, mejores opciones de shiny. Investigación gratis con incubadora y 5.000 XP. Guarda huevos de 2 km.",
-      "until": "2026-12-26",
-      "link": "https://pokemongo.com/news/chingling-hatch-day-2026",
-      "kind": "evento"
-    },
-    {
       "title": "Evento Vacaciones de invierno (22-28 dic)",
       "detail": "Con el GO Pass del evento: 1/2 distancia de eclosión (rango 1), doble polvo al abrir regalos con Deluxe y 1,5× XP en incursiones (rango 20; según una fuente es gratis). Pase gratis automático el 22 dic a las 10:00.",
       "until": "2026-12-28",
@@ -81,14 +74,14 @@
     },
     {
       "title": "Límite de intercambios con suerte de 45 a 55",
-      "detail": "Durante el evento de Año Nuevo, desde el 29 dic a las 19:00.",
+      "detail": "Durante Año Nuevo (29 dic 10:00 - 4 ene 20:00) el tope de intercambios con suerte garantizados sube de 45 a 55.",
       "until": "2027-01-04",
-      "link": "https://pokemongohub.net/post/news/pokemon-go-increases-guaranteed-lucky-trade-limit-to-55-adds-2021-pokemon/",
+      "link": "https://pokemongo.com/news/new-years-2027",
       "kind": "evento"
     },
     {
       "title": "Año Nuevo 2027 (29 dic-4 ene)",
-      "detail": "Dos prendas de avatar gratis, más posibilidades de shiny de Abra, Aipom y Popplio y raids de 1★ con Hoothoot. Sin bonus de raids confirmado.",
+      "detail": "29 dic-4 ene: dos prendas de avatar gratis en la tienda del juego, más shiny de Abra, Aipom y Popplio en investigaciones y raids de 1★ con Pikachu, Jigglypuff y Hoothoot disfrazados. Sin bonus de XP en raids.",
       "until": "2027-01-04",
       "link": "https://pokemongo.com/news/new-years-2027",
       "kind": "gratis"
