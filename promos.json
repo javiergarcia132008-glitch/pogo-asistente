@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-28",
+  "updated": "2026-12-31",
   "codes": [
     {
       "code": "ADIDASxPOKEMON",
@@ -52,13 +52,6 @@
   ],
   "offers": [
     {
-      "title": "Evento Vacaciones de invierno (22-28 dic)",
-      "detail": "Con el GO Pass del evento: 1/2 distancia de eclosión (rango 1), doble polvo al abrir regalos con Deluxe y 1,5× XP en incursiones (rango 20; según una fuente es gratis). Pase gratis automático el 22 dic a las 10:00.",
-      "until": "2026-12-28",
-      "link": "https://pokemongo.com/news/winter-holiday-2026",
-      "kind": "evento"
-    },
-    {
       "title": "Duolingo × Pokémon GO: código de investigación gratis",
       "detail": "Solo si ya te uniste a «Duo's Pokémon Party» (el plazo para apuntarse acabó el 21 dic): completa lecciones en 7 días distintos y reclama el código hasta el 29 dic a las 23:59; canjéalo en la tienda web y termina la investigación antes del 31 dic.",
       "until": "2026-12-31",
@@ -98,6 +91,13 @@
       "detail": "Pase del evento gratis automático; Deluxe unos 4,99 US$ (XP triple en poképaradas rango 10). Sin límite de puntos de GO Pass del 9 al 11 ene.",
       "until": "2027-01-11",
       "link": "https://pokemongo.com/news/winter-marathon-warming-up-2027",
+      "kind": "pase"
+    },
+    {
+      "title": "GO Pass: January (5 ene-2 feb)",
+      "detail": "Pase gratis con Reshiram (posible shiny) y subida de polvo por eclosión en el rango 75. Deluxe unos 7,99 US$ (9,99 con +10 rangos). Sin límite de puntos de GO Pass del 30 al 31 ene.",
+      "until": "2027-02-02",
+      "link": "https://pokemongo.com/news/go-pass-january-2027",
       "kind": "pase"
     }
   ]
