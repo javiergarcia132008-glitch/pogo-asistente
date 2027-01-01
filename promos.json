@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-31",
+  "updated": "2027-01-01",
   "codes": [
     {
       "code": "ADIDASxPOKEMON",
@@ -52,13 +52,6 @@
   ],
   "offers": [
     {
-      "title": "Duolingo × Pokémon GO: código de investigación gratis",
-      "detail": "Solo si ya te uniste a «Duo's Pokémon Party» (el plazo para apuntarse acabó el 21 dic): completa lecciones en 7 días distintos y reclama el código hasta el 29 dic a las 23:59; canjéalo en la tienda web y termina la investigación antes del 31 dic.",
-      "until": "2026-12-31",
-      "link": "https://leekduck.com/events/duolingo-timed-research-2026/",
-      "kind": "codigo"
-    },
-    {
       "title": "Puntos de GO Pass ilimitados (2-3 ene)",
       "detail": "Sin límite diario de puntos de GO Pass del sáb 2 ene 00:00 al dom 3 ene 23:59: sube muchos rangos del pase de diciembre.",
       "until": "2027-01-03",
@@ -92,6 +85,13 @@
       "until": "2027-01-11",
       "link": "https://pokemongo.com/news/winter-marathon-warming-up-2027",
       "kind": "pase"
+    },
+    {
+      "title": "Límite de incursiones remotas de 10 a 20 (16-17 ene)",
+      "detail": "Día de Max Battle de Gigantamax Inteleon (repetición): el límite diario de incursiones remotas sube de 10 a 20 desde el sáb 16 ene por la tarde hasta el dom 17 ene. Hora exacta: mira el aviso del juego (la franja oficial va en hora del Pacífico).",
+      "until": "2027-01-17",
+      "link": "https://pokemongo.com/news/gmax-inteleon-returns",
+      "kind": "evento"
     },
     {
       "title": "GO Pass: January (5 ene-2 feb)",
